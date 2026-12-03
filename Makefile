@@ -50,7 +50,8 @@ C_SOURCES = $(foreach d, $(C_DIRS), $(foreach c, $(wildcard $(d)/*.c), $(c)))
 CFLAGS = $(C_DEFS) $(C_INCLUDES) $(FLAGS) -std=c99 -fdata-sections -ffunction-sections
 
 OBJS = $(C_SOURCES:.c=.o) $(ASM_SOURCES:.s=.o)
-LD_FLAGS = $(FLAGS) -Wl,--gc-sections -T$(LD_SCRIPT) -nostdlib -lc -lm -L $(ARM_LIB_DIR)/lib
+LD_FLAGS = $(FLAGS) -Wl,--gc-sections -T$(LD_SCRIPT) -nostdlib -lc -lm -lclang_rt.builtins \
+	      -L $(ARM_LIB_DIR)/lib
 
 ifeq ($(DEBUG), 1)
 C_DEFS += -DDEBUG
